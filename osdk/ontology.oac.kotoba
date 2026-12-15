@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7531
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.stitchcoordworkshopscheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7531")
+  (:iri-base "https://itonami.cloud/ns/stitch-coord-workshop-scheduling#")
+
+  (class :stitch-coord-workshop-scheduling/WorkshopCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/crewName :stitch-coord-workshop-scheduling/tradeCategory :stitch-coord-workshop-scheduling/skillLevel :stitch-coord-workshop-scheduling/certificationDate :stitch-coord-workshop-scheduling/activeStatus])
+    (:invariant "All state transitions through the stitch-coord actor must pass governor approval; no task assignment, hazard escalation, or material release")
+    (:meaning "governor"))
+
+  (class :stitch-coord-workshop-scheduling/WorkshopTask
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/taskDescription :stitch-coord-workshop-scheduling/estimatedHours :stitch-coord-workshop-scheduling/priorityLevel :stitch-coord-workshop-scheduling/scheduledStart :stitch-coord-workshop-scheduling/completionStatus])
+    (:invariant "No crew member may be assigned to a task involving equipment with conditionRating below 2 or a HazardReport with severityLevel >= 4 that rem")
+    (:meaning "safety-constraint"))
+
+  (class :stitch-coord-workshop-scheduling/MaterialProvenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/materialType :stitch-coord-workshop-scheduling/originSupplier :stitch-coord-workshop-scheduling/quantityReceived :stitch-coord-workshop-scheduling/inspectionDate :stitch-coord-workshop-scheduling/hazardFlagged])
+    (:invariant "Every MaterialProvenanceRecord must have a non-null originSupplier and inspectionDate before it can be linked to any WorkshopTask via taskCo")
+    (:meaning "provenance-tracker"))
+
+  (class :stitch-coord-workshop-scheduling/HazardReport
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/hazardCategory :stitch-coord-workshop-scheduling/severityLevel :stitch-coord-workshop-scheduling/reportedBy :stitch-coord-workshop-scheduling/reportedAt :stitch-coord-workshop-scheduling/resolvedStatus])
+    (:invariant "Once a GovernorAuditEntry has immutableFlag set to true, no subsequent action may modify its decisionType, decisionTimestamp, or governorRat")
+    (:meaning "immutability-guard"))
+
+  (class :stitch-coord-workshop-scheduling/EquipmentConditionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/equipmentName :stitch-coord-workshop-scheduling/lastMaintenanceDate :stitch-coord-workshop-scheduling/operationalHours :stitch-coord-workshop-scheduling/conditionRating :stitch-coord-workshop-scheduling/serviceDue])
+    (:invariant "A WorkshopTask with priorityLevel <= 2 may only be assigned to a WorkshopCrewMember whose skillLevel >= 4 and certificationDate is within th")
+    (:meaning "assignment-constraint"))
+
+  (class :stitch-coord-workshop-scheduling/GovernorAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:stitch-coord-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :stitch-coord-workshop-scheduling/entityId)
+    (:required [:stitch-coord-workshop-scheduling/entityId :stitch-coord-workshop-scheduling/actorId :stitch-coord-workshop-scheduling/decisionType :stitch-coord-workshop-scheduling/decisionTimestamp :stitch-coord-workshop-scheduling/governorRationale :stitch-coord-workshop-scheduling/immutableFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable ledger entry recording governor-gated decisions and actor state transitions within the stitch-coord system."))
+
+  (relation :stitch-coord-workshop-scheduling/assignedTaskToCrew
+    (:from :stitch-coord-workshop-scheduling/WorkshopTask)
+    (:to :stitch-coord-workshop-scheduling/WorkshopCrewMember)
+    (:foreign-key :stitch-coord-workshop-scheduling/entityId))
+
+  (relation :stitch-coord-workshop-scheduling/taskConsumesMaterial
+    (:from :stitch-coord-workshop-scheduling/WorkshopTask)
+    (:to :stitch-coord-workshop-scheduling/MaterialProvenanceRecord)
+    (:foreign-key :stitch-coord-workshop-scheduling/entityId))
+
+  (relation :stitch-coord-workshop-scheduling/hazardReportedByCrew
+    (:from :stitch-coord-workshop-scheduling/HazardReport)
+    (:to :stitch-coord-workshop-scheduling/WorkshopCrewMember)
+    (:foreign-key :stitch-coord-workshop-scheduling/entityId))
+
+  (relation :stitch-coord-workshop-scheduling/equipmentUsedInTask
+    (:from :stitch-coord-workshop-scheduling/WorkshopTask)
+    (:to :stitch-coord-workshop-scheduling/EquipmentConditionLog)
+    (:foreign-key :stitch-coord-workshop-scheduling/entityId))
+
+  (relation :stitch-coord-workshop-scheduling/governorAuditsActorAction
+    (:from :stitch-coord-workshop-scheduling/GovernorAuditEntry)
+    (:to :stitch-coord-workshop-scheduling/WorkshopCrewMember)
+    (:foreign-key :stitch-coord-workshop-scheduling/entityId))
+
+  (action :stitch-coord-workshop-scheduling/assign-task-to-crew
+    (:target :stitch-coord-workshop-scheduling/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a workshop task to a specific crew member, validating skill level and availability before scheduling."))
+
+  (action :stitch-coord-workshop-scheduling/file-hazard-report
+    (:target :stitch-coord-workshop-scheduling/HazardReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new hazard report for needle, cutting-tool, or equipment-condition risks, triggering governor review if severity is critical."))
+
+  (action :stitch-coord-workshop-scheduling/log-material-receipt
+    (:target :stitch-coord-workshop-scheduling/MaterialProvenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the receipt of a material batch with supplier origin, quantity, and inspection results."))
+
+  (action :stitch-coord-workshop-scheduling/update-equipment-condition
+    (:target :stitch-coord-workshop-scheduling/EquipmentConditionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the condition rating and operational hours for a piece of workshop equipment."))
+
+  (action :stitch-coord-workshop-scheduling/record-governor-decision
+    (:target :stitch-coord-workshop-scheduling/GovernorAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry capturing a governor-gated approve, reject, defer, or escalate decision."))
+
+  (action :stitch-coord-workshop-scheduling/complete-workshop-task
+    (:target :stitch-coord-workshop-scheduling/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a workshop task as completed, releasing associated materials and updating crew availability."))
+
+)
