@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-753-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7531",
+  "ontologySha256": "ea28ead49433faa2bbc29398b63ec72c2367133a9420302c603997fbbf043fb6",
+  "ontologyMetadataSha256": "58b0fbb2bd5a0228b04801f2d17bdcce544470ff123c5e8aeb52485b4f0a7769",
+  "sdkTreeSha256": "7602d0d51312a740f09dc8263f1f3415d433f2c582c88f95ba7229c7dff73889",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "68eacc87d6f9928302ca891a5f795f13148d4897b5443dff4792e2f243917b8e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3a5795ed4d31ccaed8c92f6688a36b6edb03ace893a89f4575e01d89caa1938d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b08e57b494bd9b4758285910d6825c823c5b65dbb5b03ec16f8c75d2e2bd3fce"
+    },
+    {
+      "path": "sdk/ontology/actions/assignTaskToCrew.ts",
+      "sha256": "0f6447039af5666b901dd7c28dbbaa044317d176f957ae82477cad6578292146"
+    },
+    {
+      "path": "sdk/ontology/actions/completeWorkshopTask.ts",
+      "sha256": "aeb4ff749f3f59bddb142c27a89f63352e3ca339f72cff7b37e74479541ffa30"
+    },
+    {
+      "path": "sdk/ontology/actions/fileHazardReport.ts",
+      "sha256": "938fc32c05ee688ce7ed41f9435acfeecef369fce1c004788f843a3574492b86"
+    },
+    {
+      "path": "sdk/ontology/actions/logMaterialReceipt.ts",
+      "sha256": "f01579cbf271f780ef03107bfd68b3c8901f7c90ab3f01553bd174c4e6349104"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "97178e9792287cfeba9c8cf15cbabdd8ab14b740e85e7f887393a4f8e619eebb"
+    },
+    {
+      "path": "sdk/ontology/actions/updateEquipmentCondition.ts",
+      "sha256": "8cbde1ecfb61f310dd07dc3ac4a2d0a103d5508202c8d545b7ea5adea7314379"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1a2c4a8d94eacb451903d07fc563217c825f1d0ce2dd9975db965c552653ecd0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a04514f79553159a51355aae949984f6999c17561330d1ad424b2ea76f8c34e1"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentConditionLog.ts",
+      "sha256": "8d8b9b2ee246af98c1e679db53ef57c9d7d995946654b0ed2256de7597f7b216"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorAuditEntry.ts",
+      "sha256": "24b6841c307b21a93e789d03f414c9cf3177f53c1dde292c764ced34e81e0c14"
+    },
+    {
+      "path": "sdk/ontology/objects/HazardReport.ts",
+      "sha256": "32fa103d95c4e67bc57b5826810a6d60fb169127648bbd72c293c3cce305936f"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialProvenanceRecord.ts",
+      "sha256": "f64f93fc6cd74f88f7bc0c0415da805545949aec952cbf9c7e578fc65431471d"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopCrewMember.ts",
+      "sha256": "28d0f8a1df495c09a35b2c1dbc23760af9ce34126eb602e5caac00b726605ae5"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopTask.ts",
+      "sha256": "4b82711ac5232e832b6e4e6ed44b84f2e43604b45ea4dc6f244f6146c82ba03e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
