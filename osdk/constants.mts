@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-7531" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-753-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.stitchcoordworkshopscheduling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco7531" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco7531" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Tailoring Workshop Scheduling & Logistics Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 7531 (Tailors, Dressmakers, Furriers and Hatters) covering workshop crew scheduling, task assignment, material provenance tracking, hazard reporting, and equipment condition monit" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/stitch-coord-workshop-scheduling-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-7531 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-7531: cloud-itonami-isco-7531" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco7531ToRepositoryAnchor",
+    "fromObject": "Isco7531SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco7531ToCanonicalParent",
+    "fromObject": "Isco7531SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-7531-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "WorkshopCrewMember": "entityId",
-  "WorkshopTask": "entityId",
-  "MaterialProvenanceRecord": "entityId",
-  "HazardReport": "entityId",
-  "EquipmentConditionLog": "entityId",
-  "GovernorAuditEntry": "entityId"
+  "Isco7531SchemeEntry": "schemeEntryId",
+  "Isco7531ConceptNode": "conceptNodeId",
+  "Isco7531CrosswalkEdge": "crosswalkEdgeId",
+  "Isco7531Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "assign-task-to-crew": {
-    "objectType": "WorkshopTask",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco7531SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "file-hazard-report": {
-    "objectType": "HazardReport",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco7531ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-material-receipt": {
-    "objectType": "MaterialProvenanceRecord",
-    "primaryKey": "entityId"
-  },
-  "update-equipment-condition": {
-    "objectType": "EquipmentConditionLog",
-    "primaryKey": "entityId"
-  },
-  "record-governor-decision": {
-    "objectType": "GovernorAuditEntry",
-    "primaryKey": "entityId"
-  },
-  "complete-workshop-task": {
-    "objectType": "WorkshopTask",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco7531CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
